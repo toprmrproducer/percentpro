@@ -1,0 +1,367 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
+---
+
+<Layout
+	title="PercentPro — Free Percentage Calculator (X% of Y, % Change)"
+	description="Free online percentage calculator. Find X% of Y, figure out what percent X is of Y, or calculate percentage increase/decrease between two numbers — instant results as you type, 100% client-side."
+	canonicalPath="/"
+>
+	<section class="text-center">
+		<h1 class="text-4xl font-semibold tracking-tight text-[#2B2013] sm:text-5xl">
+			Percentages,
+			<span class="block text-[#C9982E]">solved instantly.</span>
+		</h1>
+		<p class="mx-auto mt-5 max-w-2xl text-lg text-[#5C4F3D]">
+			Three common percentage calculations in one place. Results update
+			instantly as you type &mdash; calculated entirely in your browser.
+		</p>
+	</section>
+
+	<section class="mx-auto mt-10 max-w-2xl text-sm leading-relaxed text-[#5C4F3D]">
+		<p>
+			Switch between tabs to solve a different kind of percentage problem:
+			<strong class="text-[#2B2013]">X% of Y</strong> finds a portion of a
+			number, <strong class="text-[#2B2013]">X is what % of Y</strong> finds
+			the ratio between two numbers as a percentage, and
+			<strong class="text-[#2B2013]">increase/decrease</strong> finds how much
+			a value changed from one number to another. Nothing is ever sent
+			anywhere.
+		</p>
+	</section>
+
+	<section class="mx-auto mt-10 max-w-2xl">
+		<!-- Tabs -->
+		<div
+			role="tablist"
+			class="grid grid-cols-1 gap-2 rounded-xl border border-[#E8DFC8] bg-white p-1.5 shadow-sm sm:grid-cols-3"
+		>
+			<button
+				type="button"
+				role="tab"
+				id="tab-btn-of"
+				data-tab="of"
+				aria-selected="true"
+				class="tab-btn rounded-lg px-4 py-2.5 text-sm font-semibold transition"
+			>
+				X% of Y
+			</button>
+			<button
+				type="button"
+				role="tab"
+				id="tab-btn-what-percent"
+				data-tab="what-percent"
+				aria-selected="false"
+				class="tab-btn rounded-lg px-4 py-2.5 text-sm font-semibold transition"
+			>
+				X is what % of Y
+			</button>
+			<button
+				type="button"
+				role="tab"
+				id="tab-btn-change"
+				data-tab="change"
+				aria-selected="false"
+				class="tab-btn rounded-lg px-4 py-2.5 text-sm font-semibold transition"
+			>
+				Increase / Decrease
+			</button>
+		</div>
+
+		<!-- Panel: X% of Y -->
+		<div id="panel-of" data-panel class="mt-8">
+			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#E8DFC8] bg-white p-6 shadow-sm sm:grid-cols-2">
+				<div>
+					<label for="of-x" class="block text-sm font-medium text-[#2B2013]">
+						Percentage (X%)
+					</label>
+					<input
+						id="of-x"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 20"
+						value="20"
+						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+					/>
+				</div>
+				<div>
+					<label for="of-y" class="block text-sm font-medium text-[#2B2013]">
+						Of (Y)
+					</label>
+					<input
+						id="of-y"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 150"
+						value="150"
+						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+					/>
+				</div>
+			</div>
+
+			<div class="mt-6 rounded-2xl border border-[#E8DFC8] bg-white p-6 text-center shadow-sm">
+				<p class="text-xs font-medium tracking-wide text-[#8A7D66] uppercase">
+					Result
+				</p>
+				<p id="of-result" class="mt-2 break-all font-[Fraunces] text-3xl font-semibold tracking-tight text-[#2B2013]">
+					0
+				</p>
+				<p id="of-sentence" class="mt-2 text-sm text-[#8A7D66]"></p>
+			</div>
+		</div>
+
+		<!-- Panel: X is what % of Y -->
+		<div id="panel-what-percent" data-panel class="mt-8 hidden">
+			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#E8DFC8] bg-white p-6 shadow-sm sm:grid-cols-2">
+				<div>
+					<label for="wp-x" class="block text-sm font-medium text-[#2B2013]">
+						X
+					</label>
+					<input
+						id="wp-x"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 30"
+						value="30"
+						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+					/>
+				</div>
+				<div>
+					<label for="wp-y" class="block text-sm font-medium text-[#2B2013]">
+						Y
+					</label>
+					<input
+						id="wp-y"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 120"
+						value="120"
+						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+					/>
+				</div>
+			</div>
+
+			<div class="mt-6 rounded-2xl border border-[#E8DFC8] bg-white p-6 text-center shadow-sm">
+				<p class="text-xs font-medium tracking-wide text-[#8A7D66] uppercase">
+					Result
+				</p>
+				<p id="wp-result" class="mt-2 break-all font-[Fraunces] text-3xl font-semibold tracking-tight text-[#2B2013]">
+					0%
+				</p>
+				<p id="wp-sentence" class="mt-2 text-sm text-[#8A7D66]"></p>
+			</div>
+		</div>
+
+		<!-- Panel: Increase / Decrease -->
+		<div id="panel-change" data-panel class="mt-8 hidden">
+			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#E8DFC8] bg-white p-6 shadow-sm sm:grid-cols-2">
+				<div>
+					<label for="ch-x" class="block text-sm font-medium text-[#2B2013]">
+						From (X)
+					</label>
+					<input
+						id="ch-x"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 80"
+						value="80"
+						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+					/>
+				</div>
+				<div>
+					<label for="ch-y" class="block text-sm font-medium text-[#2B2013]">
+						To (Y)
+					</label>
+					<input
+						id="ch-y"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 100"
+						value="100"
+						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+					/>
+				</div>
+			</div>
+
+			<div class="mt-6 rounded-2xl border border-[#E8DFC8] bg-white p-6 text-center shadow-sm">
+				<p class="text-xs font-medium tracking-wide text-[#8A7D66] uppercase">
+					Result
+				</p>
+				<p id="ch-result" class="mt-2 break-all font-[Fraunces] text-3xl font-semibold tracking-tight text-[#2B2013]">
+					0%
+				</p>
+				<p id="ch-sentence" class="mt-2 text-sm text-[#8A7D66]"></p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Explainer -->
+	<section class="mx-auto mt-16 max-w-2xl text-sm leading-relaxed text-[#5C4F3D]">
+		<h2 class="text-lg font-semibold text-[#2B2013]">How these calculations work</h2>
+		<p class="mt-3">
+			<strong class="text-[#2B2013]">X% of Y</strong> multiplies Y by X
+			divided by 100 &mdash; for example, 20% of 150 is
+			<strong class="text-[#2B2013]">(20 &divide; 100) &times; 150 = 30</strong>.
+			<strong class="text-[#2B2013]">X is what % of Y</strong> divides X by
+			Y and multiplies by 100 to express the ratio as a percentage.
+			<strong class="text-[#2B2013]">Increase/decrease</strong> takes the
+			difference between two numbers, divides it by the original value, and
+			multiplies by 100 to show the percent change &mdash; positive for an
+			increase, negative for a decrease.
+		</p>
+		<p class="mt-4 text-xs text-[#8A7D66]">
+			This calculator runs entirely in your browser. Nothing you enter is sent
+			anywhere.
+		</p>
+	</section>
+
+	<section class="mx-auto mt-16 max-w-2xl text-center">
+		<div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-medium text-[#5C4F3D]">
+			<a href={`${base}about`} class="hover:text-[#B8860B]">About PercentPro</a>
+			<a href={`${base}faq`} class="hover:text-[#B8860B]">Frequently Asked Questions</a>
+			<a href={`${base}privacy`} class="hover:text-[#B8860B]">Privacy Policy</a>
+		</div>
+	</section>
+
+	<style>
+		.tab-btn {
+			color: #5C4F3D;
+			background-color: transparent;
+		}
+		.tab-btn[aria-selected='true'] {
+			background-color: #FAF6EC;
+			color: #B8860B;
+			box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+			border: 1px solid #E8DFC8;
+		}
+		.tab-btn[aria-selected='false']:hover {
+			color: #C9982E;
+		}
+	</style>
+
+	<script>
+		function escapeHtml(str: string): string {
+			return str
+				.replace(/&/g, '&amp;')
+				.replace(/</g, '&lt;')
+				.replace(/>/g, '&gt;')
+				.replace(/"/g, '&quot;')
+				.replace(/'/g, '&#39;');
+		}
+
+		// ---------- Tab switching ----------
+		const tabButtons = Array.from(
+			document.querySelectorAll<HTMLButtonElement>('.tab-btn'),
+		);
+		const panels = Array.from(
+			document.querySelectorAll<HTMLDivElement>('[data-panel]'),
+		);
+
+		const setActiveTab = (tabName: string) => {
+			tabButtons.forEach((btn) => {
+				const isActive = btn.dataset.tab === tabName;
+				btn.setAttribute('aria-selected', String(isActive));
+			});
+			panels.forEach((panel) => {
+				const isActive = panel.id === `panel-${tabName}`;
+				panel.classList.toggle('hidden', !isActive);
+			});
+		};
+
+		tabButtons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const tab = btn.dataset.tab;
+				if (tab) setActiveTab(tab);
+			});
+		});
+
+		// ---------- Number formatting ----------
+		const formatNumber = (n: number): string => {
+			if (!Number.isFinite(n)) return '0';
+			// Round to 4 decimal places, then trim trailing zeros.
+			const rounded = Math.round(n * 10000) / 10000;
+			return rounded.toLocaleString('en-US', { maximumFractionDigits: 4 });
+		};
+
+		const parseInput = (el: HTMLInputElement): number => {
+			const v = parseFloat(el.value);
+			return Number.isFinite(v) ? v : 0;
+		};
+
+		// ---------- Panel 1: X% of Y ----------
+		const ofX = document.getElementById('of-x') as HTMLInputElement;
+		const ofY = document.getElementById('of-y') as HTMLInputElement;
+		const ofResult = document.getElementById('of-result') as HTMLParagraphElement;
+		const ofSentence = document.getElementById('of-sentence') as HTMLParagraphElement;
+
+		const calcOf = () => {
+			const x = parseInput(ofX);
+			const y = parseInput(ofY);
+			const result = (x / 100) * y;
+			ofResult.textContent = escapeHtml(formatNumber(result));
+			ofSentence.textContent = escapeHtml(
+				`${formatNumber(x)}% of ${formatNumber(y)} is ${formatNumber(result)}`,
+			);
+		};
+
+		ofX.addEventListener('input', calcOf);
+		ofY.addEventListener('input', calcOf);
+
+		// ---------- Panel 2: X is what % of Y ----------
+		const wpX = document.getElementById('wp-x') as HTMLInputElement;
+		const wpY = document.getElementById('wp-y') as HTMLInputElement;
+		const wpResult = document.getElementById('wp-result') as HTMLParagraphElement;
+		const wpSentence = document.getElementById('wp-sentence') as HTMLParagraphElement;
+
+		const calcWhatPercent = () => {
+			const x = parseInput(wpX);
+			const y = parseInput(wpY);
+			const result = y !== 0 ? (x / y) * 100 : 0;
+			wpResult.textContent = escapeHtml(`${formatNumber(result)}%`);
+			wpSentence.textContent =
+				y !== 0
+					? escapeHtml(`${formatNumber(x)} is ${formatNumber(result)}% of ${formatNumber(y)}`)
+					: 'Enter a non-zero value for Y';
+		};
+
+		wpX.addEventListener('input', calcWhatPercent);
+		wpY.addEventListener('input', calcWhatPercent);
+
+		// ---------- Panel 3: Increase / Decrease ----------
+		const chX = document.getElementById('ch-x') as HTMLInputElement;
+		const chY = document.getElementById('ch-y') as HTMLInputElement;
+		const chResult = document.getElementById('ch-result') as HTMLParagraphElement;
+		const chSentence = document.getElementById('ch-sentence') as HTMLParagraphElement;
+
+		const calcChange = () => {
+			const x = parseInput(chX);
+			const y = parseInput(chY);
+			const diff = y - x;
+			const result = x !== 0 ? (diff / Math.abs(x)) * 100 : 0;
+
+			const isIncrease = result >= 0;
+			const label = isIncrease ? 'increase' : 'decrease';
+			const sign = isIncrease ? '+' : '';
+
+			chResult.textContent = escapeHtml(`${sign}${formatNumber(result)}%`);
+			chResult.classList.toggle('text-[#C9982E]', isIncrease && result !== 0);
+			chResult.classList.toggle('text-[#2B2013]', !(isIncrease && result !== 0));
+
+			chSentence.textContent =
+				x !== 0
+					? escapeHtml(
+							`From ${formatNumber(x)} to ${formatNumber(y)} is a ${formatNumber(Math.abs(result))}% ${label}`,
+						)
+					: 'Enter a non-zero value for X';
+		};
+
+		chX.addEventListener('input', calcChange);
+		chY.addEventListener('input', calcChange);
+
+		// ---------- Initial render ----------
+		calcOf();
+		calcWhatPercent();
+		calcChange();
+	</script>
+</Layout>

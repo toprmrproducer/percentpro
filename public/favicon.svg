@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 128 128">
+    <path d="M64 20c-24 0-42 16-42 40 0 28 24 42 42 50 18-8 42-22 42-50 0-24-18-40-42-40Z" />
+    <circle cx="48" cy="52" r="7" fill="#FAF6EC" />
+    <circle cx="80" cy="84" r="7" fill="#FAF6EC" />
+    <path d="M46 86 82 50" stroke="#FAF6EC" stroke-width="5" stroke-linecap="round" />
+    <style>
+        path:first-child { fill: #C9982E; }
+        @media (prefers-color-scheme: dark) {
+            path:first-child { fill: #C9982E; }
+        }
+    </style>
+</svg>

@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqs = [
+	{
+		q: 'Is PercentPro really free?',
+		a: 'Yes. Every calculation runs on your own device, so there is no server cost per use and no reason to charge or limit usage.',
+	},
+	{
+		q: 'Are my numbers uploaded anywhere?',
+		a: 'No. Everything is calculated locally in your browser using JavaScript. Your data never leaves your device.',
+	},
+	{
+		q: 'How do I find X% of Y?',
+		a: 'Multiply Y by X divided by 100. For example, 20% of 150 is (20 ÷ 100) × 150 = 30. Use the "X% of Y" tab to get this instantly.',
+	},
+	{
+		q: 'How do I find what percent X is of Y?',
+		a: 'Divide X by Y and multiply by 100. For example, 30 is 25% of 120 because (30 ÷ 120) × 100 = 25. Use the "X is what % of Y" tab.',
+	},
+	{
+		q: 'How is percentage increase or decrease calculated?',
+		a: 'Subtract the original value (X) from the new value (Y), divide by the absolute value of X, then multiply by 100. A positive result is an increase, a negative result is a decrease. Use the "Increase / Decrease" tab.',
+	},
+];
+---
+
+<Layout
+	title="FAQ — PercentPro"
+	description="Frequently asked questions about PercentPro's free, private, browser-based percentage calculator."
+	canonicalPath="/faq"
+>
+	<h1 class="text-3xl font-semibold text-[#2B2013]">Frequently Asked Questions</h1>
+	<div class="mt-8 space-y-8">
+		{
+			faqs.map((item) => (
+				<div>
+					<h2 class="text-lg font-semibold text-[#2B2013]">{item.q}</h2>
+					<p class="mt-2 text-[#5C4F3D]">{item.a}</p>
+				</div>
+			))
+		}
+	</div>
+</Layout>
