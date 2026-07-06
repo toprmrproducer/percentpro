@@ -4,30 +4,19 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 ---
 
 <Layout
-	title="PercentPro — Free Percentage Calculator (X% of Y, % Change)"
-	description="Free online percentage calculator. Find X% of Y, figure out what percent X is of Y, or calculate percentage increase/decrease between two numbers — instant results as you type, 100% client-side."
+	title="PercentPro — Free Percentage Calculator (X% of Y, Tip, Discount, VAT)"
+	description="Free online percentage calculator. Find X% of Y, what percent X is of Y, percentage change, split a tip, apply a discount, or add/remove VAT — instant results as you type, 100% client-side."
 	canonicalPath="/"
 >
 	<section class="text-center">
-		<h1 class="text-4xl font-semibold tracking-tight text-[#2B2013] sm:text-5xl">
+		<h1 class="text-4xl font-extrabold tracking-tight text-[#221b10] sm:text-5xl">
 			Percentages,
-			<span class="block text-[#C9982E]">solved instantly.</span>
+			<span class="block text-[#c9982e]">solved instantly.</span>
 		</h1>
-		<p class="mx-auto mt-5 max-w-2xl text-lg text-[#5C4F3D]">
-			Three common percentage calculations in one place. Results update
-			instantly as you type &mdash; calculated entirely in your browser.
-		</p>
-	</section>
-
-	<section class="mx-auto mt-10 max-w-2xl text-sm leading-relaxed text-[#5C4F3D]">
-		<p>
-			Switch between tabs to solve a different kind of percentage problem:
-			<strong class="text-[#2B2013]">X% of Y</strong> finds a portion of a
-			number, <strong class="text-[#2B2013]">X is what % of Y</strong> finds
-			the ratio between two numbers as a percentage, and
-			<strong class="text-[#2B2013]">increase/decrease</strong> finds how much
-			a value changed from one number to another. Nothing is ever sent
-			anywhere.
+		<p class="mx-auto mt-6 max-w-2xl text-lg text-[#4a4234]">
+			Six percentage tools in one place &mdash; the classic three, plus a tip
+			splitter, a discount calculator, and VAT/tax add or remove. Results
+			update as you type, calculated entirely in your browser.
 		</p>
 	</section>
 
@@ -35,7 +24,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 		<!-- Tabs -->
 		<div
 			role="tablist"
-			class="grid grid-cols-1 gap-2 rounded-xl border border-[#E8DFC8] bg-white p-1.5 shadow-sm sm:grid-cols-3"
+			aria-label="Percentage calculation modes"
+			class="grid grid-cols-2 gap-2 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-2 shadow-sm sm:grid-cols-3"
 		>
 			<button
 				type="button"
@@ -43,7 +33,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 				id="tab-btn-of"
 				data-tab="of"
 				aria-selected="true"
-				class="tab-btn rounded-lg px-4 py-2.5 text-sm font-semibold transition"
+				aria-controls="panel-of"
+				class="tab-btn rounded-xl px-4 py-3 text-[15px] font-bold transition"
 			>
 				X% of Y
 			</button>
@@ -53,7 +44,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 				id="tab-btn-what-percent"
 				data-tab="what-percent"
 				aria-selected="false"
-				class="tab-btn rounded-lg px-4 py-2.5 text-sm font-semibold transition"
+				aria-controls="panel-what-percent"
+				class="tab-btn rounded-xl px-4 py-3 text-[15px] font-bold transition"
 			>
 				X is what % of Y
 			</button>
@@ -63,17 +55,51 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 				id="tab-btn-change"
 				data-tab="change"
 				aria-selected="false"
-				class="tab-btn rounded-lg px-4 py-2.5 text-sm font-semibold transition"
+				aria-controls="panel-change"
+				class="tab-btn rounded-xl px-4 py-3 text-[15px] font-bold transition"
 			>
 				Increase / Decrease
+			</button>
+			<button
+				type="button"
+				role="tab"
+				id="tab-btn-tip"
+				data-tab="tip"
+				aria-selected="false"
+				aria-controls="panel-tip"
+				class="tab-btn rounded-xl px-4 py-3 text-[15px] font-bold transition"
+			>
+				Tip &amp; split
+			</button>
+			<button
+				type="button"
+				role="tab"
+				id="tab-btn-discount"
+				data-tab="discount"
+				aria-selected="false"
+				aria-controls="panel-discount"
+				class="tab-btn rounded-xl px-4 py-3 text-[15px] font-bold transition"
+			>
+				Discount
+			</button>
+			<button
+				type="button"
+				role="tab"
+				id="tab-btn-vat"
+				data-tab="vat"
+				aria-selected="false"
+				aria-controls="panel-vat"
+				class="tab-btn rounded-xl px-4 py-3 text-[15px] font-bold transition"
+			>
+				VAT / tax
 			</button>
 		</div>
 
 		<!-- Panel: X% of Y -->
-		<div id="panel-of" data-panel class="mt-8">
-			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#E8DFC8] bg-white p-6 shadow-sm sm:grid-cols-2">
+		<div id="panel-of" data-panel role="tabpanel" aria-labelledby="tab-btn-of" class="mt-8">
+			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-6 shadow-sm sm:grid-cols-2">
 				<div>
-					<label for="of-x" class="block text-sm font-medium text-[#2B2013]">
+					<label for="of-x" class="block text-[15px] font-semibold text-[#221b10]">
 						Percentage (X%)
 					</label>
 					<input
@@ -82,11 +108,11 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 						inputmode="decimal"
 						placeholder="e.g. 20"
 						value="20"
-						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
 					/>
 				</div>
 				<div>
-					<label for="of-y" class="block text-sm font-medium text-[#2B2013]">
+					<label for="of-y" class="block text-[15px] font-semibold text-[#221b10]">
 						Of (Y)
 					</label>
 					<input
@@ -95,148 +121,345 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 						inputmode="decimal"
 						placeholder="e.g. 150"
 						value="150"
-						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
 					/>
 				</div>
 			</div>
 
-			<div class="mt-6 rounded-2xl border border-[#E8DFC8] bg-white p-6 text-center shadow-sm">
-				<p class="text-xs font-medium tracking-wide text-[#8A7D66] uppercase">
-					Result
-				</p>
-				<p id="of-result" class="mt-2 break-all font-[Fraunces] text-3xl font-semibold tracking-tight text-[#2B2013]">
-					0
-				</p>
-				<p id="of-sentence" class="mt-2 text-sm text-[#8A7D66]"></p>
+			<div class="mt-6 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-8 text-center shadow-sm">
+				<p class="text-xs font-bold uppercase tracking-wide text-[#8a7e68]">Result</p>
+				<p id="of-result" class="mt-3 break-all font-[Sora] text-4xl font-extrabold tracking-tight text-[#221b10]">0</p>
+				<p id="of-sentence" class="mt-3 text-[15px] text-[#8a7e68]"></p>
 			</div>
 		</div>
 
 		<!-- Panel: X is what % of Y -->
-		<div id="panel-what-percent" data-panel class="mt-8 hidden">
-			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#E8DFC8] bg-white p-6 shadow-sm sm:grid-cols-2">
+		<div id="panel-what-percent" data-panel role="tabpanel" aria-labelledby="tab-btn-what-percent" class="mt-8 hidden">
+			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-6 shadow-sm sm:grid-cols-2">
 				<div>
-					<label for="wp-x" class="block text-sm font-medium text-[#2B2013]">
-						X
-					</label>
+					<label for="wp-x" class="block text-[15px] font-semibold text-[#221b10]">X</label>
 					<input
 						id="wp-x"
 						type="number"
 						inputmode="decimal"
 						placeholder="e.g. 30"
 						value="30"
-						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
 					/>
 				</div>
 				<div>
-					<label for="wp-y" class="block text-sm font-medium text-[#2B2013]">
-						Y
-					</label>
+					<label for="wp-y" class="block text-[15px] font-semibold text-[#221b10]">Y</label>
 					<input
 						id="wp-y"
 						type="number"
 						inputmode="decimal"
 						placeholder="e.g. 120"
 						value="120"
-						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
 					/>
 				</div>
 			</div>
 
-			<div class="mt-6 rounded-2xl border border-[#E8DFC8] bg-white p-6 text-center shadow-sm">
-				<p class="text-xs font-medium tracking-wide text-[#8A7D66] uppercase">
-					Result
-				</p>
-				<p id="wp-result" class="mt-2 break-all font-[Fraunces] text-3xl font-semibold tracking-tight text-[#2B2013]">
-					0%
-				</p>
-				<p id="wp-sentence" class="mt-2 text-sm text-[#8A7D66]"></p>
+			<div class="mt-6 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-8 text-center shadow-sm">
+				<p class="text-xs font-bold uppercase tracking-wide text-[#8a7e68]">Result</p>
+				<p id="wp-result" class="mt-3 break-all font-[Sora] text-4xl font-extrabold tracking-tight text-[#221b10]">0%</p>
+				<p id="wp-sentence" class="mt-3 text-[15px] text-[#8a7e68]"></p>
 			</div>
 		</div>
 
 		<!-- Panel: Increase / Decrease -->
-		<div id="panel-change" data-panel class="mt-8 hidden">
-			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#E8DFC8] bg-white p-6 shadow-sm sm:grid-cols-2">
+		<div id="panel-change" data-panel role="tabpanel" aria-labelledby="tab-btn-change" class="mt-8 hidden">
+			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-6 shadow-sm sm:grid-cols-2">
 				<div>
-					<label for="ch-x" class="block text-sm font-medium text-[#2B2013]">
-						From (X)
-					</label>
+					<label for="ch-x" class="block text-[15px] font-semibold text-[#221b10]">From (X)</label>
 					<input
 						id="ch-x"
 						type="number"
 						inputmode="decimal"
 						placeholder="e.g. 80"
 						value="80"
-						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
 					/>
 				</div>
 				<div>
-					<label for="ch-y" class="block text-sm font-medium text-[#2B2013]">
-						To (Y)
-					</label>
+					<label for="ch-y" class="block text-[15px] font-semibold text-[#221b10]">To (Y)</label>
 					<input
 						id="ch-y"
 						type="number"
 						inputmode="decimal"
 						placeholder="e.g. 100"
 						value="100"
-						class="mt-2 w-full rounded-lg border border-[#E8DFC8] bg-white px-3 py-2 text-sm text-[#2B2013] focus:border-[#C9982E] focus:outline-none focus:ring-1 focus:ring-[#C9982E]"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
 					/>
 				</div>
 			</div>
 
-			<div class="mt-6 rounded-2xl border border-[#E8DFC8] bg-white p-6 text-center shadow-sm">
-				<p class="text-xs font-medium tracking-wide text-[#8A7D66] uppercase">
-					Result
-				</p>
-				<p id="ch-result" class="mt-2 break-all font-[Fraunces] text-3xl font-semibold tracking-tight text-[#2B2013]">
-					0%
-				</p>
-				<p id="ch-sentence" class="mt-2 text-sm text-[#8A7D66]"></p>
+			<div class="mt-6 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-8 text-center shadow-sm">
+				<p class="text-xs font-bold uppercase tracking-wide text-[#8a7e68]">Result</p>
+				<p id="ch-result" class="mt-3 break-all font-[Sora] text-4xl font-extrabold tracking-tight text-[#221b10]">0%</p>
+				<p id="ch-sentence" class="mt-3 text-[15px] text-[#8a7e68]"></p>
+			</div>
+		</div>
+
+		<!-- Panel: Tip & split -->
+		<div id="panel-tip" data-panel role="tabpanel" aria-labelledby="tab-btn-tip" class="mt-8 hidden">
+			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-6 shadow-sm sm:grid-cols-3">
+				<div>
+					<label for="tip-bill" class="block text-[15px] font-semibold text-[#221b10]">Bill amount</label>
+					<input
+						id="tip-bill"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 80"
+						value="80"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
+					/>
+				</div>
+				<div>
+					<label for="tip-pct" class="block text-[15px] font-semibold text-[#221b10]">Tip (%)</label>
+					<input
+						id="tip-pct"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 15"
+						value="15"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
+					/>
+				</div>
+				<div>
+					<label for="tip-split" class="block text-[15px] font-semibold text-[#221b10]">Split between</label>
+					<input
+						id="tip-split"
+						type="number"
+						inputmode="numeric"
+						min="1"
+						step="1"
+						placeholder="e.g. 4"
+						value="4"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
+					/>
+				</div>
+			</div>
+
+			<div class="mt-6 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-8 text-center shadow-sm">
+				<p class="text-xs font-bold uppercase tracking-wide text-[#8a7e68]">Each person pays</p>
+				<p id="tip-result" class="mt-3 break-all font-[Sora] text-4xl font-extrabold tracking-tight text-[#221b10]">0</p>
+				<p id="tip-sentence" class="mt-3 text-[15px] text-[#8a7e68]"></p>
+				<div class="mt-5 grid grid-cols-2 gap-3 border-t border-[#eae4d6] pt-5 text-left sm:grid-cols-3">
+					<div>
+						<p class="text-xs font-semibold uppercase tracking-wide text-[#8a7e68]">Tip amount</p>
+						<p id="tip-amount" class="mt-1 font-[Sora] text-lg font-bold text-[#221b10]">0</p>
+					</div>
+					<div>
+						<p class="text-xs font-semibold uppercase tracking-wide text-[#8a7e68]">Total bill</p>
+						<p id="tip-total" class="mt-1 font-[Sora] text-lg font-bold text-[#221b10]">0</p>
+					</div>
+					<div>
+						<p class="text-xs font-semibold uppercase tracking-wide text-[#8a7e68]">People</p>
+						<p id="tip-people" class="mt-1 font-[Sora] text-lg font-bold text-[#221b10]">1</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Panel: Discount -->
+		<div id="panel-discount" data-panel role="tabpanel" aria-labelledby="tab-btn-discount" class="mt-8 hidden">
+			<div class="grid grid-cols-1 gap-4 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-6 shadow-sm sm:grid-cols-2">
+				<div>
+					<label for="disc-price" class="block text-[15px] font-semibold text-[#221b10]">Original price</label>
+					<input
+						id="disc-price"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 200"
+						value="200"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
+					/>
+				</div>
+				<div>
+					<label for="disc-pct" class="block text-[15px] font-semibold text-[#221b10]">Discount (% off)</label>
+					<input
+						id="disc-pct"
+						type="number"
+						inputmode="decimal"
+						placeholder="e.g. 25"
+						value="25"
+						class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
+					/>
+				</div>
+			</div>
+
+			<div class="mt-6 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-8 text-center shadow-sm">
+				<p class="text-xs font-bold uppercase tracking-wide text-[#8a7e68]">Sale price</p>
+				<p id="disc-result" class="mt-3 break-all font-[Sora] text-4xl font-extrabold tracking-tight text-[#221b10]">0</p>
+				<p id="disc-sentence" class="mt-3 text-[15px] text-[#8a7e68]"></p>
+				<div class="mt-5 grid grid-cols-2 gap-3 border-t border-[#eae4d6] pt-5 text-left">
+					<div>
+						<p class="text-xs font-semibold uppercase tracking-wide text-[#8a7e68]">You save</p>
+						<p id="disc-saved" class="mt-1 font-[Sora] text-lg font-bold text-[#c9982e]">0</p>
+					</div>
+					<div>
+						<p class="text-xs font-semibold uppercase tracking-wide text-[#8a7e68]">Original</p>
+						<p id="disc-original" class="mt-1 font-[Sora] text-lg font-bold text-[#221b10]">0</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Panel: VAT / tax -->
+		<div id="panel-vat" data-panel role="tabpanel" aria-labelledby="tab-btn-vat" class="mt-8 hidden">
+			<div class="rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-6 shadow-sm">
+				<div
+					role="radiogroup"
+					aria-label="VAT direction"
+					class="grid grid-cols-2 gap-2 rounded-xl border border-[#eae4d6] bg-white p-1.5"
+				>
+					<button
+						type="button"
+						role="radio"
+						id="vat-mode-add"
+						data-vat-mode="add"
+						aria-checked="true"
+						class="vat-mode-btn rounded-lg px-4 py-2.5 text-[15px] font-bold transition"
+					>
+						Add VAT
+					</button>
+					<button
+						type="button"
+						role="radio"
+						id="vat-mode-remove"
+						data-vat-mode="remove"
+						aria-checked="false"
+						class="vat-mode-btn rounded-lg px-4 py-2.5 text-[15px] font-bold transition"
+					>
+						Remove VAT
+					</button>
+				</div>
+				<div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+					<div>
+						<label for="vat-amount" class="block text-[15px] font-semibold text-[#221b10]">
+							<span id="vat-amount-label">Amount (excl. VAT)</span>
+						</label>
+						<input
+							id="vat-amount"
+							type="number"
+							inputmode="decimal"
+							placeholder="e.g. 100"
+							value="100"
+							class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
+						/>
+					</div>
+					<div>
+						<label for="vat-rate" class="block text-[15px] font-semibold text-[#221b10]">VAT rate (%)</label>
+						<input
+							id="vat-rate"
+							type="number"
+							inputmode="decimal"
+							placeholder="e.g. 20"
+							value="20"
+							class="mt-2 w-full rounded-xl border border-[#eae4d6] bg-white px-4 py-3 text-base text-[#221b10] focus:border-[#c9982e] focus:outline-none focus:ring-2 focus:ring-[#c9982e]/30"
+						/>
+					</div>
+				</div>
+			</div>
+
+			<div class="mt-6 rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-8 text-center shadow-sm">
+				<p id="vat-result-label" class="text-xs font-bold uppercase tracking-wide text-[#8a7e68]">Gross (incl. VAT)</p>
+				<p id="vat-result" class="mt-3 break-all font-[Sora] text-4xl font-extrabold tracking-tight text-[#221b10]">0</p>
+				<p id="vat-sentence" class="mt-3 text-[15px] text-[#8a7e68]"></p>
+				<div class="mt-5 grid grid-cols-2 gap-3 border-t border-[#eae4d6] pt-5 text-left sm:grid-cols-3">
+					<div>
+						<p class="text-xs font-semibold uppercase tracking-wide text-[#8a7e68]">Net</p>
+						<p id="vat-net" class="mt-1 font-[Sora] text-lg font-bold text-[#221b10]">0</p>
+					</div>
+					<div>
+						<p class="text-xs font-semibold uppercase tracking-wide text-[#8a7e68]">VAT</p>
+						<p id="vat-tax" class="mt-1 font-[Sora] text-lg font-bold text-[#c9982e]">0</p>
+					</div>
+					<div>
+						<p class="text-xs font-semibold uppercase tracking-wide text-[#8a7e68]">Gross</p>
+						<p id="vat-gross" class="mt-1 font-[Sora] text-lg font-bold text-[#221b10]">0</p>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>
 
 	<!-- Explainer -->
-	<section class="mx-auto mt-16 max-w-2xl text-sm leading-relaxed text-[#5C4F3D]">
-		<h2 class="text-lg font-semibold text-[#2B2013]">How these calculations work</h2>
-		<p class="mt-3">
-			<strong class="text-[#2B2013]">X% of Y</strong> multiplies Y by X
-			divided by 100 &mdash; for example, 20% of 150 is
-			<strong class="text-[#2B2013]">(20 &divide; 100) &times; 150 = 30</strong>.
-			<strong class="text-[#2B2013]">X is what % of Y</strong> divides X by
-			Y and multiplies by 100 to express the ratio as a percentage.
-			<strong class="text-[#2B2013]">Increase/decrease</strong> takes the
-			difference between two numbers, divides it by the original value, and
-			multiplies by 100 to show the percent change &mdash; positive for an
-			increase, negative for a decrease.
-		</p>
-		<p class="mt-4 text-xs text-[#8A7D66]">
-			This calculator runs entirely in your browser. Nothing you enter is sent
-			anywhere.
+	<section class="mx-auto mt-16 max-w-2xl text-[15px] leading-relaxed text-[#4a4234]">
+		<h2 class="text-xl font-bold text-[#221b10]">How these calculations work</h2>
+		<div class="mt-4 space-y-3">
+			<p>
+				<strong class="text-[#221b10]">X% of Y</strong> multiplies Y by X divided by 100
+				&mdash; 20% of 150 is (20 &divide; 100) &times; 150 = 30.
+				<strong class="text-[#221b10]">X is what % of Y</strong> divides X by Y and
+				multiplies by 100 to express the ratio as a percentage.
+				<strong class="text-[#221b10]">Increase/decrease</strong> takes the difference
+				between two numbers, divides by the original value, and multiplies by 100
+				&mdash; positive for an increase, negative for a decrease.
+			</p>
+			<p>
+				<strong class="text-[#221b10]">Tip &amp; split</strong> adds the tip percentage
+				to the bill, then divides the total by the number of people.
+				<strong class="text-[#221b10]">Discount</strong> subtracts the percentage off
+				the original price to give the sale price and the amount saved.
+				<strong class="text-[#221b10]">VAT / tax</strong> either adds the rate to a net
+				amount (gross = net &times; (1 + rate/100)) or removes it from a gross amount
+				(net = gross &divide; (1 + rate/100)).
+			</p>
+		</div>
+		<p class="mt-5 text-xs text-[#8a7e68]">
+			This calculator runs entirely in your browser. Nothing you enter is sent anywhere.
 		</p>
 	</section>
 
-	<section class="mx-auto mt-16 max-w-2xl text-center">
-		<div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-medium text-[#5C4F3D]">
-			<a href={`${base}about`} class="hover:text-[#B8860B]">About PercentPro</a>
-			<a href={`${base}faq`} class="hover:text-[#B8860B]">Frequently Asked Questions</a>
-			<a href={`${base}privacy`} class="hover:text-[#B8860B]">Privacy Policy</a>
+	<!-- Snake boredom-filler -->
+	<section class="mx-auto mt-14 max-w-[820px]">
+		<details class="rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-5">
+			<summary class="cursor-pointer select-none font-[Sora] text-lg font-bold text-[#221b10]">Bored? Play a quick game of Snake</summary>
+			<div class="mt-4 flex flex-col items-center gap-3">
+				<canvas id="snake-canvas" width="320" height="320" class="rounded-lg border border-[#eae4d6] bg-white" style="touch-action:none"></canvas>
+				<div class="flex items-center gap-4 text-sm text-[#4a4234]">
+					<span>Score: <b id="snake-score">0</b></span>
+					<button id="snake-restart" class="rounded-lg bg-[#c9982e] px-4 py-2 font-semibold text-white transition hover:bg-[#b8860b]">Restart</button>
+				</div>
+				<p class="text-xs text-[#8a7e68]">Arrow keys / WASD, or swipe on mobile.</p>
+			</div>
+		</details>
+	</section>
+
+	<section class="mx-auto mt-14 max-w-2xl text-center">
+		<div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] font-semibold text-[#4a4234]">
+			<a href={`${base}about`} class="transition hover:text-[#b8860b]">About PercentPro</a>
+			<a href={`${base}faq`} class="transition hover:text-[#b8860b]">Frequently Asked Questions</a>
+			<a href={`${base}privacy`} class="transition hover:text-[#b8860b]">Privacy Policy</a>
 		</div>
 	</section>
 
 	<style>
 		.tab-btn {
-			color: #5C4F3D;
+			color: #4a4234;
 			background-color: transparent;
 		}
 		.tab-btn[aria-selected='true'] {
-			background-color: #FAF6EC;
-			color: #B8860B;
+			background-color: #ffffff;
+			color: #b8860b;
 			box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-			border: 1px solid #E8DFC8;
+			border: 1px solid #eae4d6;
 		}
 		.tab-btn[aria-selected='false']:hover {
-			color: #C9982E;
+			color: #c9982e;
+		}
+		.vat-mode-btn {
+			color: #4a4234;
+			background-color: transparent;
+		}
+		.vat-mode-btn[aria-checked='true'] {
+			background-color: #c9982e;
+			color: #ffffff;
+		}
+		.vat-mode-btn[aria-checked='false']:hover {
+			color: #c9982e;
 		}
 	</style>
 
@@ -284,6 +507,16 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 			return rounded.toLocaleString('en-US', { maximumFractionDigits: 4 });
 		};
 
+		// Money formatting: always 2 decimals for currency-shaped results.
+		const formatMoney = (n: number): string => {
+			if (!Number.isFinite(n)) return '0.00';
+			const rounded = Math.round(n * 100) / 100;
+			return rounded.toLocaleString('en-US', {
+				minimumFractionDigits: 2,
+				maximumFractionDigits: 2,
+			});
+		};
+
 		const parseInput = (el: HTMLInputElement): number => {
 			const v = parseFloat(el.value);
 			return Number.isFinite(v) ? v : 0;
@@ -299,10 +532,8 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 			const x = parseInput(ofX);
 			const y = parseInput(ofY);
 			const result = (x / 100) * y;
-			ofResult.textContent = escapeHtml(formatNumber(result));
-			ofSentence.textContent = escapeHtml(
-				`${formatNumber(x)}% of ${formatNumber(y)} is ${formatNumber(result)}`,
-			);
+			ofResult.textContent = formatNumber(result);
+			ofSentence.textContent = `${formatNumber(x)}% of ${formatNumber(y)} is ${formatNumber(result)}`;
 		};
 
 		ofX.addEventListener('input', calcOf);
@@ -318,10 +549,10 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 			const x = parseInput(wpX);
 			const y = parseInput(wpY);
 			const result = y !== 0 ? (x / y) * 100 : 0;
-			wpResult.textContent = escapeHtml(`${formatNumber(result)}%`);
+			wpResult.textContent = `${formatNumber(result)}%`;
 			wpSentence.textContent =
 				y !== 0
-					? escapeHtml(`${formatNumber(x)} is ${formatNumber(result)}% of ${formatNumber(y)}`)
+					? `${formatNumber(x)} is ${formatNumber(result)}% of ${formatNumber(y)}`
 					: 'Enter a non-zero value for Y';
 		};
 
@@ -344,24 +575,177 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '') + '/';
 			const label = isIncrease ? 'increase' : 'decrease';
 			const sign = isIncrease ? '+' : '';
 
-			chResult.textContent = escapeHtml(`${sign}${formatNumber(result)}%`);
-			chResult.classList.toggle('text-[#C9982E]', isIncrease && result !== 0);
-			chResult.classList.toggle('text-[#2B2013]', !(isIncrease && result !== 0));
+			chResult.textContent = `${sign}${formatNumber(result)}%`;
+			chResult.classList.toggle('text-[#c9982e]', isIncrease && result !== 0);
+			chResult.classList.toggle('text-[#221b10]', !(isIncrease && result !== 0));
 
 			chSentence.textContent =
 				x !== 0
-					? escapeHtml(
-							`From ${formatNumber(x)} to ${formatNumber(y)} is a ${formatNumber(Math.abs(result))}% ${label}`,
-						)
+					? `From ${formatNumber(x)} to ${formatNumber(y)} is a ${formatNumber(Math.abs(result))}% ${label}`
 					: 'Enter a non-zero value for X';
 		};
 
 		chX.addEventListener('input', calcChange);
 		chY.addEventListener('input', calcChange);
 
+		// ---------- Panel 4: Tip & split ----------
+		const tipBill = document.getElementById('tip-bill') as HTMLInputElement;
+		const tipPct = document.getElementById('tip-pct') as HTMLInputElement;
+		const tipSplit = document.getElementById('tip-split') as HTMLInputElement;
+		const tipResult = document.getElementById('tip-result') as HTMLParagraphElement;
+		const tipSentence = document.getElementById('tip-sentence') as HTMLParagraphElement;
+		const tipAmountEl = document.getElementById('tip-amount') as HTMLParagraphElement;
+		const tipTotalEl = document.getElementById('tip-total') as HTMLParagraphElement;
+		const tipPeopleEl = document.getElementById('tip-people') as HTMLParagraphElement;
+
+		const calcTip = () => {
+			const bill = parseInput(tipBill);
+			const pct = parseInput(tipPct);
+			// Split must be a whole number >= 1.
+			let people = Math.floor(parseInput(tipSplit));
+			if (!Number.isFinite(people) || people < 1) people = 1;
+
+			const tipAmount = (bill * pct) / 100;
+			const total = bill + tipAmount;
+			const perPerson = total / people;
+
+			tipResult.textContent = formatMoney(perPerson);
+			tipAmountEl.textContent = formatMoney(tipAmount);
+			tipTotalEl.textContent = formatMoney(total);
+			tipPeopleEl.textContent = formatNumber(people);
+			tipSentence.textContent = `${formatMoney(total)} total split ${formatNumber(people)} way${people === 1 ? '' : 's'} is ${formatMoney(perPerson)} each`;
+		};
+
+		tipBill.addEventListener('input', calcTip);
+		tipPct.addEventListener('input', calcTip);
+		tipSplit.addEventListener('input', calcTip);
+
+		// ---------- Panel 5: Discount ----------
+		const discPrice = document.getElementById('disc-price') as HTMLInputElement;
+		const discPct = document.getElementById('disc-pct') as HTMLInputElement;
+		const discResult = document.getElementById('disc-result') as HTMLParagraphElement;
+		const discSentence = document.getElementById('disc-sentence') as HTMLParagraphElement;
+		const discSavedEl = document.getElementById('disc-saved') as HTMLParagraphElement;
+		const discOriginalEl = document.getElementById('disc-original') as HTMLParagraphElement;
+
+		const calcDiscount = () => {
+			const price = parseInput(discPrice);
+			const pct = parseInput(discPct);
+			const saved = (price * pct) / 100;
+			const sale = price - saved;
+
+			discResult.textContent = formatMoney(sale);
+			discSavedEl.textContent = formatMoney(saved);
+			discOriginalEl.textContent = formatMoney(price);
+			discSentence.textContent = `${formatNumber(pct)}% off ${formatMoney(price)} is ${formatMoney(sale)} (you save ${formatMoney(saved)})`;
+		};
+
+		discPrice.addEventListener('input', calcDiscount);
+		discPct.addEventListener('input', calcDiscount);
+
+		// ---------- Panel 6: VAT / tax ----------
+		const vatModeBtns = Array.from(
+			document.querySelectorAll<HTMLButtonElement>('.vat-mode-btn'),
+		);
+		const vatAmount = document.getElementById('vat-amount') as HTMLInputElement;
+		const vatRate = document.getElementById('vat-rate') as HTMLInputElement;
+		const vatAmountLabel = document.getElementById('vat-amount-label') as HTMLSpanElement;
+		const vatResultLabel = document.getElementById('vat-result-label') as HTMLParagraphElement;
+		const vatResult = document.getElementById('vat-result') as HTMLParagraphElement;
+		const vatSentence = document.getElementById('vat-sentence') as HTMLParagraphElement;
+		const vatNetEl = document.getElementById('vat-net') as HTMLParagraphElement;
+		const vatTaxEl = document.getElementById('vat-tax') as HTMLParagraphElement;
+		const vatGrossEl = document.getElementById('vat-gross') as HTMLParagraphElement;
+
+		let vatMode: 'add' | 'remove' = 'add';
+
+		const calcVat = () => {
+			const amount = parseInput(vatAmount);
+			const rate = parseInput(vatRate);
+			const factor = 1 + rate / 100;
+
+			let net: number;
+			let gross: number;
+			if (vatMode === 'add') {
+				net = amount;
+				gross = factor !== 0 ? amount * factor : amount;
+			} else {
+				gross = amount;
+				net = factor !== 0 ? amount / factor : amount;
+			}
+			const tax = gross - net;
+
+			vatNetEl.textContent = formatMoney(net);
+			vatTaxEl.textContent = formatMoney(tax);
+			vatGrossEl.textContent = formatMoney(gross);
+
+			if (vatMode === 'add') {
+				vatAmountLabel.textContent = 'Amount (excl. VAT)';
+				vatResultLabel.textContent = 'Gross (incl. VAT)';
+				vatResult.textContent = formatMoney(gross);
+				vatSentence.textContent = `${formatMoney(net)} plus ${formatNumber(rate)}% VAT is ${formatMoney(gross)}`;
+			} else {
+				vatAmountLabel.textContent = 'Amount (incl. VAT)';
+				vatResultLabel.textContent = 'Net (excl. VAT)';
+				vatResult.textContent = formatMoney(net);
+				vatSentence.textContent = `${formatMoney(gross)} incl. ${formatNumber(rate)}% VAT is ${formatMoney(net)} net`;
+			}
+		};
+
+		vatModeBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const mode = btn.dataset.vatMode === 'remove' ? 'remove' : 'add';
+				vatMode = mode;
+				vatModeBtns.forEach((b) => {
+					b.setAttribute('aria-checked', String(b.dataset.vatMode === mode));
+				});
+				calcVat();
+			});
+		});
+		vatAmount.addEventListener('input', calcVat);
+		vatRate.addEventListener('input', calcVat);
+
 		// ---------- Initial render ----------
 		calcOf();
 		calcWhatPercent();
 		calcChange();
+		calcTip();
+		calcDiscount();
+		calcVat();
+	</script>
+
+	<!-- Snake game (self-contained) -->
+	<script>
+	(() => {
+	  const cv = document.getElementById('snake-canvas') as HTMLCanvasElement | null; if (!cv) return;
+	  const ctx = cv.getContext('2d'); if (!ctx) return;
+	  const G = 16, N = 20;
+	  let snake: {x:number;y:number}[], dir: {x:number;y:number}, food: {x:number;y:number}, score: number, alive: boolean;
+	  const scoreEl = document.getElementById('snake-score');
+	  function reset(){ snake=[{x:10,y:10}]; dir={x:0,y:0}; food=rndFood(); score=0; alive=true; if(scoreEl)scoreEl.textContent='0'; }
+	  function rndFood(){ return {x:Math.floor(Math.random()*N), y:Math.floor(Math.random()*N)}; }
+	  function step(){
+	    if(!alive) return;
+	    if(dir.x===0&&dir.y===0){ draw(); return; }
+	    const h={x:snake[0].x+dir.x, y:snake[0].y+dir.y};
+	    if(h.x<0||h.y<0||h.x>=N||h.y>=N||snake.some(s=>s.x===h.x&&s.y===h.y)){ alive=false; draw(); return; }
+	    snake.unshift(h);
+	    if(h.x===food.x&&h.y===food.y){ score++; if(scoreEl)scoreEl.textContent=String(score); food=rndFood(); } else snake.pop();
+	    draw();
+	  }
+	  function draw(){
+	    if(!ctx) return;
+	    ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,cv!.width,cv!.height);
+	    ctx.fillStyle='#c9982e'; snake.forEach(s=>ctx.fillRect(s.x*G+1,s.y*G+1,G-2,G-2));
+	    ctx.fillStyle='#221b10'; ctx.fillRect(food.x*G+3,food.y*G+3,G-6,G-6);
+	    if(!alive){ ctx.fillStyle='rgba(34,27,16,0.72)'; ctx.fillRect(0,0,cv!.width,cv!.height); ctx.fillStyle='#fff'; ctx.font='bold 20px Sora, sans-serif'; ctx.textAlign='center'; ctx.fillText('Game Over — Restart', cv!.width/2, cv!.height/2); }
+	  }
+	  function turn(x:number,y:number){ if((x!==0&&dir.x===0)||(y!==0&&dir.y===0)) dir={x,y}; }
+	  window.addEventListener('keydown', e=>{ const k=e.key.toLowerCase(); if(['arrowup','w'].includes(k))turn(0,-1); else if(['arrowdown','s'].includes(k))turn(0,1); else if(['arrowleft','a'].includes(k))turn(-1,0); else if(['arrowright','d'].includes(k))turn(1,0); else return; e.preventDefault(); }, {passive:false});
+	  let tx:number,ty:number; cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+	  cv.addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; if(Math.abs(dx)>Math.abs(dy)) turn(dx>0?1:-1,0); else turn(0,dy>0?1:-1); },{passive:true});
+	  document.getElementById('snake-restart')?.addEventListener('click', reset);
+	  reset(); setInterval(step, 110);
+	})();
 	</script>
 </Layout>

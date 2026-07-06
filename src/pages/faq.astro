@@ -22,21 +22,33 @@ const faqs = [
 		q: 'How is percentage increase or decrease calculated?',
 		a: 'Subtract the original value (X) from the new value (Y), divide by the absolute value of X, then multiply by 100. A positive result is an increase, a negative result is a decrease. Use the "Increase / Decrease" tab.',
 	},
+	{
+		q: 'How does the tip splitter work?',
+		a: 'Enter the bill, the tip percentage, and how many people are splitting. PercentPro adds the tip to the bill, then divides the total by the number of people to show what each person pays, plus the tip amount and the grand total.',
+	},
+	{
+		q: 'How do I calculate a sale price after a discount?',
+		a: 'Use the "Discount" tab: enter the original price and the percent off. For example, 25% off 200 is 150, and you save 50. It shows the sale price, the amount saved, and the original side by side.',
+	},
+	{
+		q: 'How do I add or remove VAT / sales tax?',
+		a: 'Use the "VAT / tax" tab and pick "Add VAT" or "Remove VAT". Adding 20% VAT to a net amount of 100 gives a gross of 120. Removing 20% VAT from a gross of 120 gives a net of 100. It breaks out net, VAT, and gross every time.',
+	},
 ];
 ---
 
 <Layout
 	title="FAQ — PercentPro"
-	description="Frequently asked questions about PercentPro's free, private, browser-based percentage calculator."
+	description="Frequently asked questions about PercentPro's free, private, browser-based percentage, tip, discount, and VAT calculator."
 	canonicalPath="/faq"
 >
-	<h1 class="text-3xl font-semibold text-[#2B2013]">Frequently Asked Questions</h1>
+	<h1 class="text-3xl font-extrabold text-[#221b10] sm:text-4xl">Frequently Asked Questions</h1>
 	<div class="mt-8 space-y-8">
 		{
 			faqs.map((item) => (
-				<div>
-					<h2 class="text-lg font-semibold text-[#2B2013]">{item.q}</h2>
-					<p class="mt-2 text-[#5C4F3D]">{item.a}</p>
+				<div class="rounded-2xl border border-[#eae4d6] bg-[#faf8f3] p-6">
+					<h2 class="text-lg font-bold text-[#221b10]">{item.q}</h2>
+					<p class="mt-2 text-[#4a4234]">{item.a}</p>
 				</div>
 			))
 		}
